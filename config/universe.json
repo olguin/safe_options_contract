@@ -1,0 +1,20 @@
+{
+  "SPY": {
+    "eligible": true,
+    "description": "Unleveraged diversified US large-cap equity ETF; verify current mandate before use",
+    "risk_group": "us_equity",
+    "events_reviewed_through": null,
+    "earnings_date": null,
+    "ex_dividend_date": null,
+    "corporate_action_pending": null
+  },
+  "IWM": {
+    "eligible": true,
+    "description": "Unleveraged diversified US small-cap equity ETF; correlated with other US equity funds",
+    "risk_group": "us_equity",
+    "events_reviewed_through": null,
+    "earnings_date": null,
+    "ex_dividend_date": null,
+    "corporate_action_pending": null
+  }
+}
