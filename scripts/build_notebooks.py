@@ -5,6 +5,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+RUN_GUIDE = '''
+## Project goal and how to run this notebook
+
+**Project goal:** research fully funded, unleveraged stock/ETF options strategies and produce an auditable recommendation or an explicit `DO_NOT_INVEST` decision. The system is research-only: it does not submit orders, borrow on margin, sell naked options, or promise profit. Capital is configurable and the default portfolio loss budget is 20% of that allocation.
+
+From a terminal, run:
+
+```bash
+cd /Users/juanpablo/jp/projects/safe_options_contract
+uv sync --extra notebooks --extra brokers
+.venv/bin/jupyter lab notebooks
+```
+
+Then run this notebook from top to bottom. It defaults to synthetic demo data. To use live provider data, launch Jupyter with `OPTIONS_MODE=live`, `OPTIONS_CAPITAL` and `OPTIONS_PROVIDER` set; credentials are read from `.env` and are never displayed. The live workflow can return `DO_NOT_INVEST` because the market is closed, data is stale/delayed/indicative, subscriptions are unavailable, events are unreviewed, or no position fits the funding and loss limits. Read the full operational handoff in [`docs/STATUS_HANDOFF.md`](../docs/STATUS_HANDOFF.md).
+
+For the automated scanner, from the same project directory run:
+
+```bash
+python3 scripts/options.py scan --capital 100000 --max-portfolio-loss 0.20 --provider alpaca --option-feed indicative --symbols SPY IWM
+```
+
+Use `--provider ibkr` for the read-only IBKR adapter or `--provider massive` for Massive plus Alpaca underlying data. The scanner writes a Markdown decision, CSV candidate table, JSON details, and archives the snapshot/paper report. It never sends an order. The required `--capital` is the total new cash allocation; `--max-portfolio-loss 0.20` means a $20,000 modeled expiration-loss budget on $100,000. Review the generated report and broker data manually before any action.
+'''
+
 SETUP = '''from pathlib import Path
 import os, sys, json
 from dataclasses import asdict, replace
@@ -101,7 +125,7 @@ def write(name, title, intro, steps, conclusion):
         cells.append({'cell_type': 'markdown', 'metadata': {}, 'source': text.splitlines(keepends=True)})
     def code(text):
         cells.append({'cell_type': 'code', 'metadata': {}, 'execution_count': None, 'outputs': [], 'source': text.splitlines(keepends=True)})
-    md('# ' + title + '\n\n' + intro + '\n\nRun top to bottom. Demo mode is reproducible and uses a fictional $100 ETF. Set `OPTIONS_MODE=live` to retrieve online data; missing permissions produce reasons, never fabricated quotes. No notebook submits orders.')
+    md('# ' + title + '\n\n' + intro + '\n\nRun top to bottom. Demo mode is reproducible and uses a fictional $100 ETF. Set `OPTIONS_MODE=live` to retrieve online data; missing permissions produce reasons, never fabricated quotes. No notebook submits orders.\n\n' + RUN_GUIDE)
     md('## Step 1 — Define the allocation and assumptions\n\nCapital is an input, not an account balance read from a broker. The default loss budget is 20% of this new allocation. It excludes your other holdings. Rates, volatility and expected return are explicit scenario assumptions. Percentages are decimals: `0.20` means 20%. The CLI requires capital; the notebook uses $100,000 only as an editable illustration.')
     code(SETUP.replace('__NOTEBOOK_KEY__', name))
     for i, (heading, explanation, source) in enumerate(steps + CHART_STEPS.get(name, []), 2):

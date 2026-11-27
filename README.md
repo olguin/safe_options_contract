@@ -1,5 +1,14 @@
 # Fully funded options research
 
+**New: [NVDA stock options course](course/README.md)** — 20 progressive Jupyter lessons for programmers learning investing, with real stock/option data, explained charts, exercises, worked solutions, and a capstone report. Start with [lesson 00](notebooks/stock_options_course/00_start_here.ipynb). The course is separate from the seven research notebooks described below and uses real observations instead of the DEMO fixture.
+
+```bash
+.venv/bin/python scripts/course_data.py refresh
+.venv/bin/jupyter lab notebooks/stock_options_course
+```
+
+See the [repository assessment](course/REPOSITORY_ASSESSMENT.md) for implementation coverage and the [course verification record](course/VERIFICATION.md) for executed results.
+
 Seven explained Jupyter notebooks and a command-line research tool for US stock and diversified ETF options. Capital is configurable; the default maximum portfolio loss budget is **20%**. All amounts are USD. This version analyzes a **new cash allocation**, not an existing broker portfolio.
 
 Strategies: cash-secured puts, covered calls including the share purchase, protective puts and same-expiration collars. No margin borrowing, uncovered short options, order submission or automatic rolling. A 20% loss budget constrains modeled expiration losses; it does not guarantee a 20% maximum running drawdown.
